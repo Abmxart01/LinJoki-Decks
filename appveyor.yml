@@ -1,0 +1,16 @@
+version: 0.1.{build}
+image: Visual Studio 2022
+platform: x64
+install:
+  - ps: Install-Product node 22 x64
+  - ps: Invoke-WebRequest https://win.rustup.rs/x86_64 -OutFile rustup-init.exe
+  - rustup-init.exe -y --default-toolchain stable-x86_64-pc-windows-msvc
+  - set PATH=%USERPROFILE%\.cargo\bin;%PATH%
+  - npm ci
+build_script:
+  - npm run tauri build
+  - ps: Compress-Archive src-tauri\target\release\linjoki-desk.exe LinJoki-Desk-portable-x64.zip
+artifacts:
+  - path: src-tauri\target\release\linjoki-desk.exe
+  - path: LinJoki-Desk-portable-x64.zip
+  - path: src-tauri\target\release\bundle\nsis\*.exe
