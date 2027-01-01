@@ -9,6 +9,7 @@ install:
   - npm ci
 build_script:
   - set CI=true
+  - set NSIS_PATH=C:\abaikan-nsis-sistem
   - npm run tauri build
   - ps: Compress-Archive src-tauri\target\release\linjoki-desk.exe LinJoki-Desk-portable-x64.zip
 artifacts:
