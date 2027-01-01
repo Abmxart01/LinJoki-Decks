@@ -1,1 +1,1 @@
-{"identifier":"default","windows":["main","companion"],"permissions":["core:default","core:webview:allow-create-webview-window","core:window:allow-set-focus","sql:default","sql:allow-execute"]}
+{"identifier":"default","windows":["main"],"permissions":["core:default","sql:default","sql:allow-execute"]}
